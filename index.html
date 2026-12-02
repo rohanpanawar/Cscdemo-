@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSC & MPOnline WhatsApp Demo</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f3f6fa; color: #1e293b; }
+    header { background: #0f766e; color: #fff; padding: 14px; text-align: center; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 4px 0 0; font-size: 0.82rem; opacity: 0.92; }
+    .demo-banner { background: #fef3c7; color: #92400e; padding: 8px 12px; font-size: 0.78rem; text-align: center; border-bottom: 1px solid #fde68a; }
+    .tabs { display: flex; background: #fff; border-bottom: 1px solid #cbd5e1; }
+    .tab-btn { flex: 1; padding: 11px 6px; font-size: 0.85rem; font-weight: bold; border: none; background: #fff; color: #475569; cursor: pointer; }
+    .tab-btn.active { color: #0f766e; border-bottom: 3px solid #0f766e; background: #f0fdfa; }
+    .wrap { max-width: 560px; margin: 12px auto; padding: 0 12px 40px; }
+    .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    label { display: block; font-size: 0.85rem; font-weight: bold; margin-top: 10px; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.95rem; background: #fff; }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 7px; font-size: 0.95rem; font-weight: bold; color: #fff; cursor: pointer; margin-top: 12px; }
+    .btn-green { background: #16a34a; }
+    .btn-teal { background: #0f766e; }
+    .btn-red { background: #dc2626; }
+    .btn-mini { padding: 7px 9px; font-size: 0.78rem; font-weight: bold; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin: 4px 4px 0 0; }
+    .box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; margin-top: 12px; }
+    .box h3 { margin: 6px 0; font-size: 0.95rem; color: #0f766e; }
+    .box ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+    .tag { display: inline-block; background: #ccfbf1; color: #115e59; font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 5px; }
+    .entry { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-top: 10px; background: #f8fafc; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.74rem; font-weight: bold; padding: 2px 7px; border-radius: 99px; }
+    .pitch { background: #f8fafc; border-left: 4px solid #0f766e; padding: 10px; margin-top: 8px; border-radius: 6px; font-size: 0.88rem; line-height: 1.45; }
+    .muted { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
+    .hide { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="hdrTitle">Shri Ganesh CSC &amp; MPOnline</h1>
+  <p>0-Cost Demo: Checklist &amp; WhatsApp Status Desk</p>
+</header>
+
+<div class="demo-banner">
+  <b>0-Cost Demo:</b> Data browser storage mein save hota hai. Demo ke liye dummy details hi use karein.
+</div>
+
+<div class="tabs">
+  <button type="button" id="tabBtnCustomer" class="tab-btn active" onclick="openSection('customer')">Customer</button>
+  <button type="button" id="tabBtnOperator" class="tab-btn" onclick="openSection('operator')">Operator Desk</button>
+  <button type="button" id="tabBtnPitch" class="tab-btn" onclick="openSection('pitch')">Kiosk Pitch</button>
+</div>
+
+<div class="wrap">
+
+  <!-- CUSTOMER SECTION -->
+  <div id="secCustomer">
+    <div class="card">
+      <h2 style="margin:0 0 4px; font-size:1.05rem;">Service Checklist &amp; WhatsApp Enquiry</h2>
+      <p class="muted" style="margin-top:0;">Naam aur number daal kar service chunein, phir WhatsApp par bhejein.</p>
+
+      <label for="custName">Customer ka Naam</label>
+      <input type="text" id="custName" placeholder="Jaise: Rahul Sharma" />
+
+      <label for="custPhone">Customer Mobile (10 digit)</label>
+      <input type="tel" id="custPhone" placeholder="Jaise: 9876543210" />
+
+      <label for="catSelect">Category</label>
+      <select id="catSelect" onchange="loadServices()">
+        <option value="all">Sabhi Services (16)</option>
+        <option value="cert">Praman Patra</option>
+        <option value="yojana">Yojana &amp; Cards</option>
+        <option value="land">Zameen &amp; Kisan</option>
+        <option value="id">PAN / Passport</option>
+        <option value="form">Form / Bill / Insurance</option>
+      </select>
+
+      <label for="srvSelect">Service Chunein</label>
+      <select id="srvSelect" onchange="renderChecklist()"></select>
+
+      <div id="checklistBox" class="box"></div>
+
+      <button type="button" class="btn btn-green" onclick="sendCustomerEnquiry()">WhatsApp Par Request Bhejein</button>
+    </div>
+  </div>
+
+  <!-- OPERATOR SECTION -->
+  <div id="secOperator" class="hide">
+    <div class="card">
+      <h2 style="margin:0 0 4px; font-size:1.05rem;">Kiosk Settings</h2>
+      <label for="cfgName">Centre ka Naam</label>
+      <input type="text" id="cfgName" />
+      <label for="cfgPhone">Operator WhatsApp Number (10 digit ya 91 ke saath)</label>
+      <input type="tel" id="cfgPhone" />
+      <button type="button" class="btn btn-teal" onclick="saveCfg()">Settings Save Karein</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 4px; font-size:1.05rem;">Naya Entry Add Karein (Demo)</h2>
+      <label for="opName">Customer Naam</label>
+      <input type="text" id="opName" placeholder="Sample naam" />
+      <label for="opPhone">Customer Mobile (10 digit)</label>
+      <input type="tel" id="opPhone" placeholder="9876543210" />
+      <label for="opSrv">Service</label>
+      <select id="opSrv"></select>
+      <label for="opMissing">Missing Document (Optional)</label>
+      <input type="text" id="opMissing" placeholder="Jaise: Samagra ID" />
+      <button type="button" class="btn btn-teal" onclick="addDemoEntry()">Entry Save Karein</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 4px; font-size:1.05rem;">Entries &amp; 1-Tap WhatsApp Alerts</h2>
+      <div id="entriesBox"></div>
+      <button type="button" class="btn btn-red" onclick="resetDemoEntries()">Reset Demo Data</button>
+    </div>
+  </div>
+
+  <!-- PITCH SECTION -->
+  <div id="secPitch" class="hide">
+    <div class="card">
+      <h2 style="margin:0 0 6px; font-size:1.05rem;">CSC / MPOnline Wale Ko Pitch Kaise Karein?</h2>
+      <div class="pitch"><b>1. Dard (Problem):</b> Roz 20-30 log sirf kagaz ki list aur status puchne aate hain, jisse aapka waqt jata hai.</div>
+      <div class="pitch"><b>2. QR Solution:</b> Centre ka QR scan karte hi customer ko documents ki list dikh jayegi aur aapke WhatsApp par request aayegi.</div>
+      <div class="pitch"><b>3. 1-Tap Alert:</b> Operator Desk se aap ek click mein Checklist, Missing Doc Reminder, Form Submitted, aur Ready ka WhatsApp message bhej sakte hain.</div>
+      <div class="pitch"><b>4. Zero Monthly API Bill:</b> Shuruati demo/basic setup mein koi mehnga monthly API kharcha nahi hai.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var SERVICE_DATA = {
+    income: { cat: "cert", name: "Aay Praman Patra (Income)", time: "3-7 Karya Diwas", docs: ["Aadhaar Card", "Samagra ID", "Photo", "Swaghoshna Patra", "Mobile (OTP)"] },
+    caste: { cat: "cert", name: "Jati Praman Patra (Caste)", time: "7-15 Karya Diwas", docs: ["Aadhaar Card", "Samagra ID", "Purana Jati / Zameen / School Record", "Photo", "Swaghoshna Patra"] },
+    domicile: { cat: "cert", name: "Mool Niwas Praman Patra", time: "3-7 Karya Diwas", docs: ["Aadhaar Card", "Samagra ID", "Voter ID / Rashan / Bijli Bill", "Marksheet", "Photo"] },
+    ews: { cat: "cert", name: "EWS Praman Patra", time: "7-15 Karya Diwas", docs: ["Aadhaar Card", "Samagra ID", "Aay Praman Patra", "Zameen / Makan Vivaran", "Photo"] },
+    birth_death: { cat: "cert", name: "Janm / Mrityu Praman Patra", time: "Niyam Anusar", docs: ["Hospital / Panchayat Record", "Mata-Pita Aadhaar", "Samagra ID", "Mobile Number"] },
+    ayushman: { cat: "yojana", name: "Ayushman Bharat Card", time: "Same Day / KYC", docs: ["Aadhaar Card", "Samagra / Rashan Card", "Aadhaar Linked Mobile / Fingerprint"] },
+    sambal: { cat: "yojana", name: "Sambal Card 2.0", time: "Verification Anusar", docs: ["Aadhaar Card", "Samagra ID (e-KYC)", "Aadhaar Linked Mobile"] },
+    samagra: { cat: "yojana", name: "Samagra e-KYC / Sadasya Jodna", time: "Same Day / Approval", docs: ["Samagra ID", "Aadhaar Card", "Mobile (OTP)", "Janm Praman / Marksheet"] },
+    pension: { cat: "yojana", name: "Samajik Suraksha Pension", time: "Verification Anusar", docs: ["Aadhaar Card", "Samagra ID", "Bank Passbook", "Aayu Praman", "2 Photo"] },
+    khasra: { cat: "land", name: "Khasra / Khatauni / B1 Nakal", time: "Turant Print", docs: ["Zila, Tehsil, Gaon", "Khasra Number ya Naam", "Mobile Number"] },
+    pmkisan: { cat: "land", name: "PM Kisan / e-KYC", time: "Same Day KYC", docs: ["Aadhaar Card", "Khasra / B1 Nakal", "Bank Passbook (DBT)", "Aadhaar Linked Mobile"] },
+    pan: { cat: "id", name: "PAN Card (New / Correction)", time: "e-PAN 3-5 Din", docs: ["Aadhaar Card", "2 Photo", "Signature", "Purana PAN (Correction ke liye)"] },
+    passport: { cat: "id", name: "Passport Aavedan", time: "PSK Appointment", docs: ["Aadhaar Card", "PAN / Voter ID", "10th Marksheet", "Purana Passport (Renewal)"] },
+    jeevan: { cat: "form", name: "Jeevan Pramaan Patra", time: "Turant", docs: ["Aadhaar Card", "PPO Number", "Bank Account", "Mobile Number"] },
+    exam: { cat: "form", name: "MPESB / SSC / College Form", time: "Same Day", docs: ["10th & 12th Marksheet", "Aadhaar & Samagra ID", "Photo & Signature", "Certificates", "Mobile & Email"] },
+    bill_ins: { cat: "form", name: "Bijli Bill / Insurance / Transfer", time: "Turant", docs: ["IVRS Number (Bijli)", "Policy / RC Copy (Insurance)", "Account & IFSC"] }
+  };
+
+  var INITIAL_ENTRIES = [
+    { id: 1, name: "Demo Customer (Amit)", phone: "9876543210", srv: "income", missing: "Samagra ID", status: "Pending" }
+  ];
+
+  var cfg = { centerName: "Shri Ganesh CSC & MPOnline", kioskPhone: "919876543210" };
+  var demoEntries = INITIAL_ENTRIES.slice();
+
+  try {
+    var savedCfg = localStorage.getItem("csc_demo_cfg_v1");
+    if (savedCfg) cfg = JSON.parse(savedCfg);
+    var savedEnt = localStorage.getItem("csc_demo_ent_v1");
+    if (savedEnt) demoEntries = JSON.parse(savedEnt);
+  } catch (e) {}
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function phone10(raw) {
+    var d = String(raw || "").replace(/\D/g, "");
+    return d.length >= 10 ? d.slice(-10) : "";
+  }
+
+  function openWA(fullPhone, text) {
+    var url = "https://wa.me/" + fullPhone + "?text=" + encodeURIComponent(text);
+    var w = window.open(url, "_blank");
+    if (!w) window.location.href = url;
+  }
+
+  function openSection(sec) {
+    document.getElementById("secCustomer").className = sec === "customer" ? "" : "hide";
+    document.getElementById("secOperator").className = sec === "operator" ? "" : "hide";
+    document.getElementById("secPitch").className = sec === "pitch" ? "" : "hide";
+
+    document.getElementById("tabBtnCustomer").className = "tab-btn" + (sec === "customer" ? " active" : "");
+    document.getElementById("tabBtnOperator").className = "tab-btn" + (sec === "operator" ? " active" : "");
+    document.getElementById("tabBtnPitch").className = "tab-btn" + (sec === "pitch" ? " active" : "");
+
+    if (sec === "operator") renderEntries();
+  }
+
+  function loadServices() {
+    var cat = document.getElementById("catSelect").value;
+    var srvSel = document.getElementById("srvSelect");
+    var opSel = document.getElementById("opSrv");
+    var keys = Object.keys(SERVICE_DATA);
+
+    var html = "";
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (cat === "all" || SERVICE_DATA[k].cat === cat) {
+        html += '<option value="' + k + '">' + esc(SERVICE_DATA[k].name) + '</option>';
+      }
+    }
+    srvSel.innerHTML = html;
+
+    if (!opSel.innerHTML) {
+      var opHtml = "";
+      for (var j = 0; j < keys.length; j++) {
+        var ok = keys[j];
+        opHtml += '<option value="' + ok + '">' + esc(SERVICE_DATA[ok].name) + '</option>';
+      }
+      opSel.innerHTML = opHtml;
+    }
+    renderChecklist();
+  }
+
+  function renderChecklist() {
+    var k = document.getElementById("srvSelect").value;
+    var item = SERVICE_DATA[k] || SERVICE_DATA.income;
+    var lis = "";
+    for (var i = 0; i < item.docs.length; i++) {
+      lis += "<li>" + esc(item.docs[i]) + "</li>";
+    }
+    document.getElementById("checklistBox").innerHTML =
+      '<span class="tag">Samay: ' + esc(item.time) + '</span>' +
+      '<h3>' + esc(item.name) + ' ke Documents:</h3>' +
+      '<ul>' + lis + '</ul>';
+  }
+
+  function sendCustomerEnquiry() {
+    var name = document.getElementById("custName").value.trim();
+    var p10 = phone10(document.getElementById("custPhone").value);
+    var k = document.getElementById("srvSelect").value;
+    if (!name || !p10) {
+      alert("Kripya naam aur 10-digit mobile number bharein.");
+      return;
+    }
+    var item = SERVICE_DATA[k] || SERVICE_DATA.income;
+    demoEntries.unshift({ id: Date.now(), name: name, phone: p10, srv: k, missing: "", status: "New Enquiry" });
+    try { localStorage.setItem("csc_demo_ent_v1", JSON.stringify(demoEntries)); } catch (e) {}
+
+    var msg = "Namaste " + cfg.centerName + ",\nMujhe *" + item.name + "* karwana hai.\nNaam: " + name + "\nMobile: " + p10;
+    openWA(cfg.kioskPhone, msg);
+  }
+
+  function syncCfgUI() {
+    document.getElementById("hdrTitle").textContent = cfg.centerName;
+    document.getElementById("cfgName").value = cfg.centerName;
+    document.getElementById("cfgPhone").value = cfg.kioskPhone;
+  }
+
+  function saveCfg() {
+    var nm = document.getElementById("cfgName").value.trim();
+    var p10 = phone10(document.getElementById("cfgPhone").value);
+    if (!p10) {
+      alert("Sahi 10-digit operator number dalein.");
+      return;
+    }
+    cfg.centerName = nm || "CSC & MPOnline Centre";
+    cfg.kioskPhone = "91" + p10;
+    try { localStorage.setItem("csc_demo_cfg_v1", JSON.stringify(cfg)); } catch (e) {}
+    syncCfgUI();
+    alert("Settings save ho gayi.");
+  }
+
+  function addDemoEntry() {
+    var nm = document.getElementById("opName").value.trim();
+    var p10 = phone10(document.getElementById("opPhone").value);
+    var k = document.getElementById("opSrv").value;
+    var miss = document.getElementById("opMissing").value.trim();
+    if (!nm || !p10) {
+      alert("Customer ka naam aur 10-digit mobile number dalein.");
+      return;
+    }
+    demoEntries.unshift({ id: Date.now(), name: nm, phone: p10, srv: k, missing: miss, status: "Added" });
+    try { localStorage.setItem("csc_demo_ent_v1", JSON.stringify(demoEntries)); } catch (e) {}
+    document.getElementById("opName").value = "";
+    document.getElementById("opPhone").value = "";
+    document.getElementById("opMissing").value = "";
+    renderEntries();
+  }
+
+  function sendAlert(id, mode) {
+    var row = null;
+    for (var i = 0; i < demoEntries.length; i++) {
+      if (demoEntries[i].id === id) { row = demoEntries[i]; break; }
+    }
+    if (!row) return;
+    var item = SERVICE_DATA[row.srv] || SERVICE_DATA.income;
+    var msg = "";
+    if (mode === "list") {
+      var listTxt = "";
+      for (var j = 0; j < item.docs.length; j++) {
+        listTxt += (j + 1) + ". " + item.docs[j] + "\n";
+      }
+      msg = "Namaste *" + row.name + "*,\n*" + item.name + "* ke liye ye documents layein:\n" + listTxt + "- " + cfg.centerName;
+      row.status = "Checklist Sent";
+    } else if (mode === "miss") {
+      msg = "Namaste *" + row.name + "*,\n*" + item.name + "* ke liye *" + (row.missing || "documents") + "* pending hai. Kripya *" + cfg.centerName + "* par sampark karein.";
+      row.status = "Reminder Sent";
+    } else if (mode === "sub") {
+      msg = "Namaste *" + row.name + "*,\nAapka *" + item.name + "* ka form submit ho gaya hai.\n- *" + cfg.centerName + "*";
+      row.status = "Submitted";
+    } else if (mode === "ready") {
+      msg = "Badhai ho *" + row.name + "*!\nAapka *" + item.name + "* taiyar hai. Kripya *" + cfg.centerName + "* se le lein.";
+      row.status = "Ready";
+    }
+    try { localStorage.setItem("csc_demo_ent_v1", JSON.stringify(demoEntries)); } catch (e) {}
+    renderEntries();
+    openWA("91" + row.phone, msg);
+  }
+
+  function resetDemoEntries() {
+    demoEntries = INITIAL_ENTRIES.slice();
+    try { localStorage.setItem("csc_demo_ent_v1", JSON.stringify(demoEntries)); } catch (e) {}
+    renderEntries();
+  }
+
+  function renderEntries() {
+    var box = document.getElementById("entriesBox");
+    if (!demoEntries.length) {
+      box.innerHTML = '<p class="muted">Koi entry nahi hai.</p>';
+      return;
+    }
+    var out = "";
+    for (var i = 0; i < demoEntries.length; i++) {
+      var e = demoEntries[i];
+      var sName = (SERVICE_DATA[e.srv] || SERVICE_DATA.income).name;
+      out += '<div class="entry">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<b>' + esc(e.name) + '</b>' +
+          '<span class="badge">' + esc(e.status) + '</span>' +
+        '</div>' +
+        '<div class="muted">Phone: ' + esc(e.phone) + ' | ' + esc(sName) +
+          (e.missing ? '<br>Missing: <b>' + esc(e.missing) + '</b>' : '') +
+        '</div>' +
+        '<div>' +
+          '<button type="button" class="btn-mini" style="background:#0284c7;" onclick="sendAlert(' + e.id + ',\'list\')">Checklist</button>' +
+          '<button type="button" class="btn-mini" style="background:#d97706;" onclick="sendAlert(' + e.id + ',\'miss\')">Missing</button>' +
+          '<button type="button" class="btn-mini" style="background:#4f46e5;" onclick="sendAlert(' + e.id + ',\'sub\')">Submitted</button>' +
+          '<button type="button" class="btn-mini" style="background:#16a34a;" onclick="sendAlert(' + e.id + ',\'ready\')">Ready</button>' +
+        '</div>' +
+      '</div>';
+    }
+    box.innerHTML = out;
+  }
+
+  syncCfgUI();
+  loadServices();
+  renderEntries();
+</script>
+
+</body>
+</html>
